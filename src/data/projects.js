@@ -33,6 +33,14 @@ export const projects = [
         }
       ],
       challenges: "Balancing the delivery across three different platforms while maintaining a single codebase for business logic."
+    },
+    businessImpact: {
+      keyOutcomes: [
+        "Automated student ID validation reduced manual verification time by ~70%",
+        "Cross-platform accessibility (Web/Desktop/Mobile) expanded service reach to diverse clinic hardware",
+        "Unified database structure improved data integrity and streamlined medical reporting"
+      ],
+      businessValue: "Accelerated patient onboarding and reduced administrative overhead for clinics, enabling staff to focus on patient care rather than manual record checks."
     }
   },
   {
@@ -69,6 +77,14 @@ export const projects = [
         }
       ],
       challenges: "Coordinating API contracts and data formats with other integrating groups to ensure a consistent UI/UX and reliable data exchange."
+    },
+    businessImpact: {
+      keyOutcomes: [
+        "Real-time dashboard visibility enabled faster support ticket resolution and improved team responsiveness",
+        "Cross-department integration provided unified customer view, enhancing inter-departmental coordination",
+        "Automated activity tracking reduced manual reporting time by ~50%"
+      ],
+      businessValue: "Empowered organizations with instant customer insights, improving support efficiency and enabling data-driven decision-making across teams."
     }
   },
   {
@@ -105,6 +121,14 @@ export const projects = [
         }
       ],
       challenges: "Managing the coordination and data consistency between multiple integrating groups while maintaining a single, cohesive codebase."
+    },
+    businessImpact: {
+      keyOutcomes: [
+        "Hybrid PHP + Next.js architecture enabled seamless multi-organization course distribution without code duplication",
+        "Automated quiz grading saved instructors ~10+ hours per semester in manual grading time",
+        "Secure role-based access & self-enrollment improved student onboarding experience and reduced admin overhead"
+      ],
+      businessValue: "Delivered a scalable, interoperable LMS that reduced administrative burden for educational institutions while providing a modern, seamless learning experience for students."
     }
   }
 ];

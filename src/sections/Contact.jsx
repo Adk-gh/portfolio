@@ -1,7 +1,12 @@
 import React, { useState } from "react"
 import Button from "../components/Button"
+import { useScrollReveal } from "../hooks/useScrollReveal"
+import ParticleBackground from "../components/ParticleBackground"
 
 const Contact = () => {
+  const [headingRef, isHeadingVisible] = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+  const [leftRef, isLeftVisible] = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
+  const [rightRef, isRightVisible] = useScrollReveal({ threshold: 0.1, rootMargin: '0px 0px -80px 0px' });
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -60,7 +65,15 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="container section-padding">
+    <section id="contact" className="container section-padding" style={{ position: 'relative', overflow: 'hidden' }}>
+      <ParticleBackground
+        particleCount={25}
+        color="var(--color-primary)"
+        opacity={0.1}
+        connectDistance={140}
+        size={{ min: 1, max: 3 }}
+        speed={0.22}
+      />
       <div style={{
         display: 'flex',
         flexDirection: 'column',
@@ -68,7 +81,15 @@ const Contact = () => {
         textAlign: 'center',
         gap: 'var(--space-xl)'
       }}>
-        <div style={{ maxWidth: '600px' }}>
+        <div
+          ref={headingRef}
+          style={{
+            maxWidth: '600px',
+            opacity: isHeadingVisible ? 1 : 0,
+            transform: isHeadingVisible ? 'translateY(0)' : 'translateY(30px)',
+            transition: 'opacity 0.6s ease-out, transform 0.6s ease-out'
+          }}
+        >
           <span style={{
             display: 'block',
             color: 'var(--color-primary)',
@@ -99,18 +120,24 @@ const Contact = () => {
           maxWidth: '1000px'
         }}>
           {/* Left Column: Direct Contact */}
-          <div style={{
-            padding: 'var(--space-xl)',
-            backgroundColor: 'var(--color-surface)',
-            border: 'var(--border-thin)',
-            borderRadius: 'var(--radius-md)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            textAlign: 'left',
-            gap: 'var(--space-lg)',
-            alignItems: 'flex-start'
-          }}>
+          <div
+            ref={leftRef}
+            style={{
+              padding: 'var(--space-xl)',
+              backgroundColor: 'var(--color-surface)',
+              border: 'var(--border-thin)',
+              borderRadius: 'var(--radius-md)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              textAlign: 'left',
+              gap: 'var(--space-lg)',
+              alignItems: 'flex-start',
+              opacity: isLeftVisible ? 1 : 0,
+              transform: isLeftVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.6s ease-out, transform 0.6s ease-out'
+            }}
+          >
             <div style={{ width: '100%' }}>
               <h3 style={{ color: 'var(--color-text)', fontSize: '1.5rem', fontWeight: '700', marginBottom: 'var(--space-sm)' }}>
                 Direct Contact
@@ -130,13 +157,14 @@ const Contact = () => {
                 padding: '1rem var(--space-md)',
                 backgroundColor: 'var(--color-primary)',
                 color: 'white',
-                borderRadius: 'var(--//radius-md)',
+                borderRadius: 'var(--radius-md)',
                 fontWeight: '600',
                 textDecoration: 'none',
                 transition: 'all 0.2s ease',
                 width: 'fit-content',
                 cursor: 'pointer',
-                zIndex: 10
+                zIndex: 10,
+                boxShadow: '0 2px 8px rgba(35, 75, 59, 0.15)'
               }}
               onMouseEnter={(e) => e.target.style.backgroundColor = 'var(--color-primary-hover)'}
               onMouseLeave={(e) => e.target.style.backgroundColor = 'var(--color-primary)'}
@@ -147,13 +175,19 @@ const Contact = () => {
           </div>
 
           {/* Right Column: Contact Form */}
-          <div style={{
-            padding: 'var(--space-xl)',
-            backgroundColor: 'var(--color-surface)',
-            border: 'var(--border-thin)',
-            borderRadius: 'var(--radius-md)',
-            textAlign: 'left'
-          }}>
+          <div
+            ref={rightRef}
+            style={{
+              padding: 'var(--space-xl)',
+              backgroundColor: 'var(--color-surface)',
+              border: 'var(--border-thin)',
+              borderRadius: 'var(--radius-md)',
+              textAlign: 'left',
+              opacity: isRightVisible ? 1 : 0,
+              transform: isRightVisible ? 'translateY(0)' : 'translateY(30px)',
+              transition: 'opacity 0.6s ease-out 0.1s, transform 0.6s ease-out 0.1s'
+            }}
+          >
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 <label style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--color-text)' }}>Full Name</label>
@@ -169,8 +203,12 @@ const Contact = () => {
                     border: 'var(--border-thin)',
                     backgroundColor: 'var(--color-bg)',
                     fontSize: '1rem',
-                    fontFamily: 'inherit'
+                    fontFamily: 'inherit',
+                    transition: 'border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease',
+                    width: '100%'
                   }}
+                  onFocus={(e) => { e.target.style.borderColor = 'var(--color-primary)'; e.target.style.boxShadow = '0 0 0 3px var(--color-soft-green)'; e.target.style.backgroundColor = 'var(--color-surface)'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'var(--color-border)'; e.target.style.boxShadow = 'none'; e.target.style.backgroundColor = 'var(--color-bg)'; }}
                 />
               </div>
 
@@ -188,8 +226,12 @@ const Contact = () => {
                     border: 'var(--border-thin)',
                     backgroundColor: 'var(--color-bg)',
                     fontSize: '1rem',
-                    fontFamily: 'inherit'
+                    fontFamily: 'inherit',
+                    transition: 'border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease',
+                    width: '100%'
                   }}
+                  onFocus={(e) => { e.target.style.borderColor = 'var(--color-primary)'; e.target.style.boxShadow = '0 0 0 3px var(--color-soft-green)'; e.target.style.backgroundColor = 'var(--color-surface)'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'var(--color-border)'; e.target.style.boxShadow = 'none'; e.target.style.backgroundColor = 'var(--color-bg)'; }}
                 />
               </div>
 
@@ -208,8 +250,12 @@ const Contact = () => {
                     backgroundColor: 'var(--color-bg)',
                     fontSize: '1rem',
                     fontFamily: 'inherit',
-                    resize: 'vertical'
+                    resize: 'vertical',
+                    transition: 'border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease',
+                    width: '100%'
                   }}
+                  onFocus={(e) => { e.target.style.borderColor = 'var(--color-primary)'; e.target.style.boxShadow = '0 0 0 3px var(--color-soft-green)'; e.target.style.backgroundColor = 'var(--color-surface)'; }}
+                  onBlur={(e) => { e.target.style.borderColor = 'var(--color-border)'; e.target.style.boxShadow = 'none'; e.target.style.backgroundColor = 'var(--color-bg)'; }}
                 />
               </div>
 

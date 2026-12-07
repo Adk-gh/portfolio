@@ -5,6 +5,8 @@ import Button from '../components/Button';
 import meditrackImage from '../assets/projects/Meditrack.png';
 import crmImage from '../assets/projects/crm.png';
 import lmsImage from '../assets/projects/lms.png';
+import ParticleBackground from '../components/ParticleBackground';
+import { useStaggerReveal } from '../hooks/useScrollReveal';
 
 const projectImages = {
   meditrack: meditrackImage,
@@ -12,11 +14,19 @@ const projectImages = {
   'artisans-lms': lmsImage,
 };
 
-const ProjectCard = ({ project, onSelect }) => {
+const ProjectCard = React.forwardRef(({ project, onSelect, isVisible = true }, ref) => {
   const image = projectImages[project.slug];
 
   return (
-    <article className="project-card">
+    <article
+      ref={ref}
+      className="project-card"
+      style={{
+        opacity: isVisible ? 1 : 0,
+        transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+        transition: 'opacity 0.7s ease-out, transform 0.7s ease-out'
+      }}
+    >
       {/* Project Screenshot */}
       <div className="project-preview">
         {image ? (
@@ -127,19 +137,34 @@ const ProjectCard = ({ project, onSelect }) => {
       </div>
     </article>
   );
-};
+});
 
 const Projects = ({ onProjectSelect }) => {
   const featuredProjects = projects.filter(
     (project) => project.featured
   );
 
+  const [getCardRef, visibleIndices] = useStaggerReveal(featuredProjects.length, {
+    staggerDelay: 150,
+    threshold: 0.1,
+    rootMargin: '0px 0px -80px 0px'
+  });
+
   return (
     <section
       id="projects"
       className="container section-padding"
       aria-labelledby="projects-heading"
+      style={{ position: 'relative', overflow: 'hidden' }}
     >
+      <ParticleBackground
+        particleCount={30}
+        color="var(--color-primary)"
+        opacity={0.12}
+        connectDistance={160}
+        size={{ min: 1, max: 3 }}
+        speed={0.25}
+      />
       <header className="projects-heading">
         <span className="projects-eyebrow">
           Selected Work
@@ -159,11 +184,13 @@ const Projects = ({ onProjectSelect }) => {
       </header>
 
       <div className="projects-grid">
-        {featuredProjects.map((project) => (
+        {featuredProjects.map((project, idx) => (
           <ProjectCard
             key={project.id}
             project={project}
             onSelect={onProjectSelect}
+            ref={getCardRef(idx)}
+            isVisible={visibleIndices.has(idx)}
           />
         ))}
       </div>

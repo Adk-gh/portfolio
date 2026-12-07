@@ -126,6 +126,25 @@ const ProjectDetails = ({ projectSlug, onBack }) => {
           </p>
         </section>
 
+        {project.businessImpact && (
+          <section style={{ padding: 'var(--space-md)', backgroundColor: 'var(--color-surface)', borderLeft: '4px solid var(--color-primary)', borderRadius: '0 var(--radius-md) var(--radius-md) 0' }}>
+            <h3 style={{ fontSize: '1.2rem', marginBottom: 'var(--space-sm)' }}>Business Impact</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
+              {project.businessImpact.keyOutcomes?.map((outcome, idx) => (
+                <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', padding: '8px 10px', borderRadius: 'var(--radius-sm)', backgroundColor: 'rgba(0,0,0,0.02)', transition: 'background-color 0.15s ease' }}>
+                  <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'var(--color-primary)', marginTop: '6px', flexShrink: 0 }} />
+                  <span style={{ color: 'var(--color-text)', fontSize: '0.95rem', lineHeight: '1.5' }}>
+                    {outcome}
+                  </span>
+                </div>
+              ))}
+              <p style={{ color: 'var(--color-muted)', fontSize: '0.9rem', lineHeight: '1.5', marginTop: 'var(--space-sm)', fontStyle: 'italic' }}>
+                "{project.businessImpact.businessValue}"
+              </p>
+            </div>
+          </section>
+        )}
+
         <footer style={{
           display: 'flex',
           justifyContent: 'space-between',

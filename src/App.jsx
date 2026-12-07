@@ -8,6 +8,9 @@ import Experience from "./sections/Experience";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import ProjectDetails from "./components/ProjectDetails";
+import BusinessImpactSummary from "./sections/BusinessImpactSummary";
+import ScrollProgress from "./components/ScrollProgress";
+import { EasterEggProvider } from "./components/EasterEgg";
 
 function App() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -34,18 +37,22 @@ function App() {
   }
 
   return (
-    <div className="app-container">
-      <Header />
-      <main>
-        <Hero />
-        <Projects onProjectSelect={setSelectedProject} />
-        <Skills />
-        <About />
-        {/* <Experience /> - Temporarily hidden: will be updated with non-academic professional experience in the future */}
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <EasterEggProvider>
+      <div className="app-container">
+        <ScrollProgress />
+        <Header />
+        <main>
+          <Hero />
+          <Projects onProjectSelect={setSelectedProject} />
+          <Skills />
+          <BusinessImpactSummary />
+          <About />
+          {/* <Experience /> - Temporarily hidden: will be updated with non-academic professional experience in the future */}
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </EasterEggProvider>
   );
 }
 
