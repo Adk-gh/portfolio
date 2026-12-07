@@ -3,9 +3,8 @@ import { useReducedMotion } from '../hooks/useScrollReveal';
 
 const Typewriter = ({
   texts = ['Full-Stack Developer', 'Problem Solver', 'System Architect', 'Automation Enthusiast'],
-  typeSpeed = 60,
-  deleteSpeed = 30,
-  pauseDuration = 2000,
+  typeSpeed = 80,
+  deleteSpeed = 50,
   loop = true,
   className = '',
   style = {}
@@ -24,21 +23,33 @@ const Typewriter = ({
     }
 
     const currentText = texts[textIndex];
-    let typeDelay = isDeleting ? deleteSpeed : typeSpeed;
+    let typeDelay;
 
-    if (!isDeleting && charIndex === currentText.length) {
-      typeDelay = pauseDuration;
-      setIsDeleting(true);
-    } else if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setTextIndex((prev) => (prev + 1) % texts.length);
-      typeDelay = 500;
+    if (isDeleting) {
+      // Deleting phase
+      if (charIndex > 0) {
+        typeDelay = deleteSpeed;
+      } else {
+        // Finished deleting, switch to typing with next text
+        setIsDeleting(false);
+        setTextIndex((prev) => (prev + 1) % texts.length);
+        typeDelay = typeSpeed;
+      }
+    } else {
+      // Typing phase
+      if (charIndex < currentText.length) {
+        typeDelay = typeSpeed;
+      } else {
+        // Finished typing, start deleting after brief gap
+        setIsDeleting(true);
+        typeDelay = 500; // gap before deleting
+      }
     }
 
     timeoutRef.current = setTimeout(() => {
       if (isDeleting) {
         setCharIndex((prev) => prev - 1);
-        setDisplayText(currentText.substring(0, charIndex - 1));
+        setDisplayText((prev) => prev.slice(0, -1));
       } else {
         setCharIndex((prev) => prev + 1);
         setDisplayText(currentText.substring(0, charIndex + 1));
@@ -46,7 +57,7 @@ const Typewriter = ({
     }, typeDelay);
 
     return () => clearTimeout(timeoutRef.current);
-  }, [charIndex, isDeleting, textIndex, texts, typeSpeed, deleteSpeed, pauseDuration, prefersReduced]);
+  }, [charIndex, isDeleting, textIndex, texts, typeSpeed, deleteSpeed, prefersReduced]);
 
   return (
     <span className={className} style={style} aria-live="polite">

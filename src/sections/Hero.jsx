@@ -124,12 +124,12 @@ const BaybayinAB = ({ size = "1rem", color = "currentColor" }) => (
       >
         <Typewriter
           texts={['Software Developer', 'Problem Solver', 'System Architect', 'Automation Enthusiast']}
-          typeSpeed={80}
-          deleteSpeed={40}
-          pauseDuration={3000}
+          typeSpeed={120}
+          deleteSpeed={80}
+          pauseDuration={4000}
           style={{ color: 'var(--color-muted)' }}
         />
-        <span style={{ color: 'var(--color-focus)', fontSize: '0.9rem' }}>✦</span>
+        <span style={{ color: 'var(--color-focus)', fontSize: '0.9rem' }}>●</span>
         <span>BSIT Student</span>
       </h2>
 
